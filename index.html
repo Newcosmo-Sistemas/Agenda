@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi Agenda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e6ee;--ac:#4f46e5;--acx:#fff;--ok:#16a34a;--bad:#dc2626}
@@ -41,6 +43,51 @@ dialog input,dialog select,dialog textarea{width:100%}
 .empty{color:var(--mu);text-align:center;padding:18px}
 .card input:not([type=checkbox]){width:100%}
 .wa{display:inline-block;background:#25d366;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+
+h1,h2,h3,.tile b{font-family:Sora,system-ui,sans-serif;letter-spacing:-.01em}
+input,select,textarea{border-radius:10px;padding:10px 12px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+nav{background:var(--card);padding:4px;border:1px solid var(--bd);border-radius:12px;width:max-content;max-width:100%}
+nav button{border:none;background:none;border-radius:9px;color:var(--mu)}
+nav button.on{background:var(--ac);color:var(--acx)}
+.card{border-radius:14px;box-shadow:0 1px 2px #1b1f3b0d}
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:min(620px,calc(100vh - 28px));margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:22px;overflow:hidden;box-shadow:0 24px 50px -24px #1b1f3b66}
+.hero{background:linear-gradient(155deg,#3b32c4 0%,#1d1a5c 100%);color:#fff;padding:36px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.logo{width:44px;height:44px;border-radius:12px;background:#ffffff22;display:grid;place-items:center;font-size:22px}
+.hero h2{margin:6px 0 0;font-size:28px}
+.lead{margin:0;color:#d6d4ff;max-width:34ch}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.week span{background:#ffffff14;border-radius:10px;padding:8px 0;text-align:center;font-size:11px;color:#c9c6ff}
+.week b{display:block;font-size:15px;color:#fff;margin-top:2px}
+.week span.on{background:#fff;color:#3b32c4}.week span.on b{color:#1d1a5c}
+.mini{display:flex;gap:10px;align-items:center;background:#ffffff14;border-radius:12px;padding:10px 12px}
+.mini i{width:4px;align-self:stretch;border-radius:4px;background:#8b86ff}
+.mini small{display:block;color:#c9c6ff}
+.form{padding:36px;display:flex;flex-direction:column;justify-content:center;max-width:420px;width:100%;margin:0 auto}
+.form h3{font-size:24px;margin:0}.sub{color:var(--mu);margin:4px 0 8px}
+.form input{width:100%;padding:12px 14px}
+.pw{position:relative}.pw button{position:absolute;right:4px;top:4px;bottom:4px;border:none;background:none}
+.form .p{width:100%;padding:12px;margin-top:16px}
+#aerr{color:var(--bad);min-height:20px;margin-top:10px;font-size:13px}
+.lnk{text-align:center;margin-top:8px}
+.lnk a{color:var(--ac);font-weight:600;text-decoration:none}.lnk a:hover{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px;border-radius:12px;text-align:left}
+.tile b{font-size:24px}.tile span{font-size:12px;color:var(--mu)}
+.tile.on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.find{flex:1;min-width:0}
+.urow{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bd)}
+.urow:last-child{border:none}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.ui small,.lic small{display:block;color:var(--mu);font-size:12px}
+.lic{text-align:right;min-width:130px}
+.ops{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap}
+.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.pill.act{background:#16a34a22;color:var(--ok)}.pill.pro{background:#f59e0b26;color:#b45309}.pill.ven,.pill.sus{background:#dc262622;color:var(--bad)}
+.meter{height:4px;background:var(--bd);border-radius:4px;margin:6px 0 4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ac)}
+@media(max-width:720px){.auth{grid-template-columns:1fr}.hero{padding:22px}.week,.mini{display:none}.form{padding:24px}.tiles{grid-template-columns:repeat(2,1fr)}.lic{grid-column:2/4;text-align:left}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -133,6 +180,7 @@ function searchView(q){
  return h+e.map(evRow).join("")+t.map(taskRow).join("")+c.map(conRow).join("")+"</div>"}
 function render(){
  ["q","exp","imp","out","st"].forEach(function(i){document.getElementById(i).style.display=U?"":"none"});
+ document.querySelector("header").style.display=U?"":"none";
  if(!U){loginView();return}
  if(LIC){document.getElementById("nav").innerHTML="";document.getElementById("main").innerHTML="<div class='card' style='max-width:420px;margin:30px auto;text-align:center'><h3 style='margin-top:0'>Licencia vencida</h3><p>"+esc(LIC)+"</p>"+waBtn()+" <button onclick='logout()'>Salir</button></div>";return}
  var tabs=[["cal","Calendario"],["up","Próximos"],["tasks","Tareas"],["con","Contactos"],["acc","Cuenta"]];
@@ -165,22 +213,37 @@ function call(b){Q=Q.then(function(){status("⟳ Guardando…");return post(b).t
 function push(type,o){call({action:"save",type:type,item:o})}
 function drop(type,id){call({action:"delete",type:type,id:id})}
 function enter(o){TOK=o.token;U=o.user;KEY="agenda_"+U.id;S={events:[],tasks:[],contacts:[]};USERS=[];UL=0;LIC="";view="cal";persist();load();render();sync()}
-function go(){post({action:MODE,email:val("le"),password:document.getElementById("lp").value,name:val("ln")}).then(enter).catch(function(e){toast(e.message||"Error de conexión")})}
+function go(){var b=document.getElementById("gb"),er=document.getElementById("aerr"),lbl=b.textContent;b.disabled=true;b.textContent="Un momento…";er.textContent="";
+ post({action:MODE,email:val("le"),password:document.getElementById("lp").value,name:val("ln")}).then(enter).catch(function(e){b.disabled=false;b.textContent=lbl;er.textContent=e.message=="Failed to fetch"?"No se pudo conectar con el servidor. Revisa la URL de la API.":(e.message||"Error de conexión")})}
 function logout(){try{localStorage.removeItem("ag_sess")}catch(e){}U=null;TOK="";LIC="";S={events:[],tasks:[],contacts:[]};view="cal";render()}
 function loginView(){
- var r=MODE=="register";document.getElementById("nav").innerHTML="";
- document.getElementById("main").innerHTML="<div class='card' style='max-width:380px;margin:30px auto'><h3 style='margin-top:0'>"+(r?"Crear cuenta de prueba":"Iniciar sesión")+"</h3>"+(r?"<label>Nombre</label><input id='ln'>":"")+"<label>Usuario</label><input id='le' autocapitalize='none' autocomplete='username'><label>Contraseña</label><input id='lp' type='password' onkeydown=\"if(event.key=='Enter')go()\"><div style='margin-top:14px'><button class='p' style='width:100%' onclick='go()'>"+(r?"Crear cuenta":"Entrar")+"</button></div>"+(TRIAL?"<p style='text-align:center'><a href='#' onclick=\"MODE='"+(r?"login":"register")+"';render();return false\">"+(r?"Ya tengo cuenta":"Probar gratis")+"</a></p>":"")+"</div>"}
+ var r=MODE=="register",m=new Date(),L=["L","M","X","J","V","S","D"],td=iso(new Date());
+ m.setDate(m.getDate()-((m.getDay()+6)%7));
+ var wk=L.map(function(l,i){var x=new Date(m);x.setDate(m.getDate()+i);return"<span class='"+(iso(x)==td?"on":"")+"'>"+l+"<b>"+x.getDate()+"</b></span>"}).join("");
+ document.getElementById("nav").innerHTML="";
+ document.getElementById("main").innerHTML="<div class='auth'><section class='hero'><div class='logo'>📅</div><h2>"+esc(BRAND)+"</h2><p class='lead'>Tus eventos, tareas y contactos en un solo lugar, siempre al día.</p><div class='week'>"+wk+"</div><div class='mini'><i></i><div><b>Reunión con cliente</b><small>10:30 · Hoy</small></div></div><div class='mini'><i style='background:#f5a524'></i><div><b>Enviar cotización</b><small>Tarea · Mañana</small></div></div></section><section class='form'><h3>"+(r?"Crea tu cuenta":"Bienvenido")+"</h3><p class='sub'>"+(r?"Prueba gratis, sin tarjeta.":"Ingresa con tu usuario y contraseña.")+"</p>"+(r?"<label>Nombre</label><input id='ln' autocomplete='name'>":"")+"<label>Usuario</label><input id='le' autocapitalize='none' autocomplete='username'><label>Contraseña</label><div class='pw'><input id='lp' type='password' autocomplete='"+(r?"new-password":"current-password")+"' onkeydown=\"if(event.key=='Enter')go()\"><button type='button' aria-label='Mostrar contraseña' onclick=\"var p=document.getElementById('lp');p.type=p.type=='password'?'text':'password'\">👁</button></div><button class='p' id='gb' onclick='go()'>"+(r?"Crear cuenta":"Entrar")+"</button><div id='aerr' role='alert'></div>"+(TRIAL?"<div class='lnk'><a href='#' onclick=\"MODE='"+(r?"login":"register")+"';render();return false\">"+(r?"Ya tengo cuenta":"Probar gratis")+"</a></div>":"")+"</section></div>"}
 function accView(){
  var left=Math.ceil((new Date(U.vence+"T23:59:59")-new Date())/864e5),adm=U.rol=="admin";
  return"<div class='card'><b>"+esc(U.name)+"</b><small style='display:block;color:var(--mu)'>"+esc(U.email)+"</small><p>Plan: <b>"+esc(U.plan)+"</b>"+(adm?" · Administrador":" · Vence: <b class='"+(left<=7?"hi":"")+"'>"+esc(U.vence)+"</b> ("+Math.max(left,0)+" días)")+"</p>"+(adm?"":waBtn())+"</div><div class='card'><b>Cambiar contraseña</b><label>Actual</label><input id='po' type='password'><label>Nueva (mín. 6)</label><input id='pn' type='password'><div style='margin-top:12px'><button class='p' onclick='chpass()'>Cambiar</button></div></div>"}
 function chpass(){post({action:"changePass",old:document.getElementById("po").value,pass:document.getElementById("pn").value}).then(function(){toast("Contraseña actualizada")}).catch(function(e){toast(e.message)})}
 function loadUsers(){post({action:"users"}).then(function(o){USERS=o.users;render()}).catch(fail)}
+var UF="all",UQ="";
+function dleft(v){return Math.ceil((new Date(v+"T23:59:59")-new Date())/864e5)}
+function ustate(u){if(u.estado!="activo")return"sus";var d=dleft(u.vence);return d<0?"ven":d<=7?"pro":"act"}
+function uRows(){
+ var l=USERS.filter(function(u){return u.rol!="admin"&&(UF=="all"||ustate(u)==UF)&&(!UQ||(u.name+" "+u.email).toLowerCase().indexOf(UQ)>-1)});
+ if(!l.length)return"<div class='empty'>"+(USERS.length>1?"Ningún cliente coincide con este filtro.":"Aún no tienes clientes. Crea el primero con “Nuevo cliente”.")+"</div>";
+ return l.map(function(u){
+  var s=ustate(u),d=dleft(u.vence),hue=0,i,n={Anual:365,Trimestral:90,Prueba:7}[u.plan]||30,pct=Math.max(0,Math.min(100,d/n*100));
+  for(i=0;i<u.email.length;i++)hue=(hue*31+u.email.charCodeAt(i))%360;
+  var lab={act:"Activo",pro:"Vence en "+d+" d",ven:"Vencido",sus:"Suspendido"}[s],q="onclick=\"uext('"+u.id+"',";
+  return"<div class='urow'><span class='av' style='background:hsl("+hue+" 55% 42%)'>"+esc((u.name||"?").charAt(0).toUpperCase())+"</span><div class='ui'><b>"+esc(u.name)+"</b><small>"+esc(u.email)+" · "+esc(u.plan)+"</small></div><div class='lic'><span class='pill "+s+"'>"+lab+"</span><div class='meter'><i style='width:"+pct+"%'></i></div><small>Vence "+esc(u.vence)+"</small></div><div class='ops'><button class='sm' "+q+"30)\">+30 días</button><button class='sm' "+q+"90)\">+90 días</button><button class='sm' "+q+"365)\">+1 año</button><button class='sm' onclick=\"openUser('"+u.id+"')\">Editar</button><button class='sm' onclick=\"utog('"+u.id+"')\">"+(u.estado=="activo"?"Suspender":"Activar")+"</button></div></div>"}).join("")}
 function admView(){
  if(!UL){UL=1;loadUsers()}
- var t=iso(new Date()),h="<div class='card'><div class='bar'><b>Usuarios ("+USERS.length+")</b><button class='p' onclick='openUser()'>+ Usuario</button></div>";
- h+=USERS.length?USERS.map(function(u){var x="<button onclick=\"uext('";
-  return"<div class='it'><div class='b'><b>"+esc(u.name)+"</b> <span class='tag'>"+esc(u.plan)+"</span>"+(u.estado!="activo"?" <span class='tag hi'>"+esc(u.estado)+"</span>":"")+(u.rol!="admin"&&u.vence<t?" <span class='tag hi'>vencido</span>":"")+"<small>"+esc(u.email)+" · vence "+esc(u.vence)+"</small><div style='margin-top:6px;display:flex;gap:4px;flex-wrap:wrap'>"+x+u.id+"',30)\">+30 d</button>"+x+u.id+"',90)\">+90 d</button>"+x+u.id+"',365)\">+1 año</button><button onclick=\"openUser('"+u.id+"')\">Editar</button><button onclick=\"utog('"+u.id+"')\">"+(u.estado=="activo"?"Suspender":"Activar")+"</button></div></div></div>"}).join(""):"<div class='empty'>Cargando…</div>";
- return h+"</div>"}
+ var c={act:0,pro:0,ven:0,sus:0},cl=USERS.filter(function(u){return u.rol!="admin"});
+ cl.forEach(function(u){c[ustate(u)]++});
+ var tile=function(k,n,l){return"<button class='tile "+(UF==k?"on":"")+"' onclick=\"UF='"+k+"';render()\"><b>"+n+"</b><span>"+l+"</span></button>"};
+ return"<div class='tiles'>"+tile("all",cl.length,"Clientes")+tile("act",c.act,"Activos")+tile("pro",c.pro,"Por vencer")+tile("ven",c.ven,"Vencidos")+tile("sus",c.sus,"Suspendidos")+"</div><div class='card'><div class='bar'><input class='find' placeholder='Buscar cliente…' value='"+esc(UQ)+"' oninput=\"UQ=this.value.toLowerCase();document.getElementById('ulist').innerHTML=uRows()\"><button class='p' onclick='openUser()'>Nuevo cliente</button></div><div id='ulist'>"+(UL==1&&!USERS.length?"<div class='empty'>Cargando…</div>":uRows())+"</div></div>"}
 function usave(it){post({action:"userSave",item:it}).then(function(){toast("Usuario guardado");loadUsers()}).catch(function(e){toast(e.message)})}
 function uget(id){return USERS.filter(function(u){return u.id==id})[0]}
 function uext(id,n){var u=uget(id),t=iso(new Date()),base=u.vence>t?u.vence:t,d=new Date(base+"T12:00:00");d.setDate(d.getDate()+n);usave({id:id,vence:iso(d),estado:"activo"})}
